@@ -1,0 +1,225 @@
+/* ================= GENERAL ================= */
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #f4f6f9;
+  color: #333;
+}
+
+/* ================= LOGIN PAGE ================= */
+.login-body {
+  display: flex;
+  height: 100vh;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-container {
+  background: #ffffff;
+  padding: 40px;
+  width: 360px;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.login-container h1 {
+  margin: 0;
+  color: #1a73e8;
+  font-size: 32px;
+}
+
+.subtitle {
+  margin-bottom: 25px;
+  color: #777;
+}
+
+.login-container input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+}
+
+.login-container button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  background: #1a73e8;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.login-container button:hover {
+  background: #155ec1;
+}
+
+.error {
+  color: red;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+/* ================= DASHBOARD ================= */
+header {
+  background: #1a73e8;
+  color: white;
+  padding: 15px 25px;
+  font-size: 18px;
+}
+
+.container {
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  margin-bottom: 20px;
+}
+
+/* ================= SUMMARY CARDS ================= */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.summary-card {
+  background: #ffffff;
+  padding: 18px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+}
+
+.summary-card h4 {
+  margin: 0;
+  font-size: 14px;
+  color: #666;
+}
+
+.summary-card p {
+  margin: 8px 0 0;
+  font-size: 26px;
+  font-weight: bold;
+  color: #1a73e8;
+}
+
+/* ================= TABLE ================= */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table th {
+  background: #f5f7fa;
+  font-weight: 600;
+}
+
+table th,
+table td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+  vertical-align: middle;
+}
+
+/* ================= ANALYTICS TABLES (NEW) ================= */
+.analytics-table {
+  margin-top: 15px;
+}
+
+.analytics-table th {
+  background: #eef2f7;
+  font-size: 13px;
+}
+
+.analytics-table td {
+  font-size: 13px;
+}
+
+/* ================= CANVAS ================= */
+canvas {
+  display: block;
+  margin: 10px auto;
+}
+
+/* ================= PROGRESS BAR ================= */
+.progress-bar {
+  width: 100%;
+  height: 10px;
+  margin-top: 6px;
+  border-radius: 6px;
+  background: #e0e0e0;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 6px;
+  background: #1a73e8;
+  transition: width 0.3s ease;
+}
+
+/* ================= MODAL ================= */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 25px;
+  border-radius: 10px;
+  width: 350px;
+}
+
+/* ================= PRINT ================= */
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  canvas {
+    display: none !important;
+  }
+
+  .print-area {
+    box-shadow: none;
+    border: none;
+    padding: 0;
+  }
+
+  table {
+    font-size: 12px;
+  }
+
+  th {
+    background: #f0f0f0 !important;
+  }
+
+  h2, h3 {
+    margin-top: 0;
+  }
+}

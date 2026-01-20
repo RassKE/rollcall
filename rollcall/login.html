@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ROLECALL | Login</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="login-body">
+
+  <div class="login-container">
+    <h1>ROLECALL</h1>
+    <p class="subtitle">System Login</p>
+
+    <form id="loginForm">
+      <input type="text" id="username" placeholder="Username" required />
+      <input type="password" id="password" placeholder="Password" required />
+      <p id="loginError" class="error"></p>
+      <button type="submit">Login</button>
+    </form>
+  </div>
+
+  <script>
+  const form = document.getElementById("loginForm");
+  const error = document.getElementById("loginError");
+
+  // default passwords (only set once)
+  if (!localStorage.getItem("rolecall_admin_pass")) {
+    localStorage.setItem("rolecall_admin_pass", "admin123");
+    localStorage.setItem("rolecall_editor_pass", "editor123");
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value.trim();
+
+    const adminPass = localStorage.getItem("rolecall_admin_pass");
+    const editorPass = localStorage.getItem("rolecall_editor_pass");
+
+    if (username === "admin" && password === adminPass) {
+      sessionStorage.setItem("rolecall_logged_in", "true");
+      sessionStorage.setItem("rolecall_role", "admin");
+      window.location.href = "index.html";
+      return;
+    }
+
+    if (username === "editor" && password === editorPass) {
+      sessionStorage.setItem("rolecall_logged_in", "true");
+      sessionStorage.setItem("rolecall_role", "editor");
+      window.location.href = "index.html";
+      return;
+    }
+
+    error.textContent = "Invalid username or password";
+  });
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ROLECALL | Dashboard</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="no-print">
+  ROLECALL | Student Attendance System
+  <button onclick="logout()" style="float:right;margin-left:10px;">Logout</button>
+  <button onclick="openPasswordModal()" style="float:right;margin-left:10px;">Change Password</button>
+  <button onclick="printRegister()" style="float:right;">Print Register</button>
+  <span id="datetime" style="float:right;font-size:14px;margin-right:10px;"></span>
+</header>
+
+<div class="container">
+
+  <!-- ================= SUMMARY CARDS ================= -->
+  <div class="summary-grid no-print">
+    <div class="summary-card">
+      <h4>Total Students</h4>
+      <p id="totalStudents">0</p>
+    </div>
+    <div class="summary-card">
+      <h4>Today Attendance</h4>
+      <p id="todayAttendance">0%</p>
+    </div>
+    <div class="summary-card">
+      <h4>Average Attendance</h4>
+      <p id="avgAttendance">0%</p>
+    </div>
+    <div class="summary-card">
+      <h4>Schools</h4>
+      <p id="schoolCount">0</p>
+    </div>
+  </div>
+
+  <!-- ================= CONTROLS ================= -->
+  <div class="card no-print">
+    <h3>Controls</h3>
+
+    <select id="schoolFilter">
+      <option value="">All Schools</option>
+      <option>Baraka</option>
+      <option>Gaitega</option>
+      <option>Kabirwa</option>
+    </select>
+
+    <select id="courseFilter">
+      <option value="">All Courses</option>
+      <option>Welding and Fabrication</option>
+      <option>Computer Studies and Packages</option>
+      <option>Hair Dressing and Beauty</option>
+      <option>Electrical Wireman and Installation</option>
+      <option>Plumbing</option>
+    </select>
+
+    <select id="periodFilter">
+      <option value="daily">Daily</option>
+      <option value="weekly">Weekly</option>
+      <option value="monthly">Monthly</option>
+      <option value="all">All Time</option>
+    </select>
+
+    <button onclick="exportToExcel()">Export to Excel</button>
+  </div>
+
+  <!-- ================= ADD / EDIT STUDENT ================= -->
+  <div class="card no-print">
+    <h3 id="formTitle">Add Student</h3>
+
+    <input id="regNo" placeholder="Registration Number">
+    <input id="name" placeholder="Full Name">
+
+    <select id="school">
+      <option>Baraka</option>
+      <option>Gaitega</option>
+      <option>Kabirwa</option>
+    </select>
+
+    <select id="course">
+      <option>Welding and Fabrication</option>
+      <option>Computer Studies and Packages</option>
+      <option>Hair Dressing and Beauty</option>
+      <option>Electrical Wireman and Installation</option>
+      <option>Plumbing</option>
+    </select>
+
+    <button onclick="saveStudent()">Save</button>
+    <button onclick="cancelEdit()" id="cancelBtn" style="display:none;">Cancel</button>
+  </div>
+
+  <!-- ================= SCHOOL ANALYTICS ================= -->
+  <div class="card no-print">
+    <h3>Per-School Analytics</h3>
+    <canvas id="schoolChart" width="800" height="300"></canvas>
+
+    <table style="width:100%;margin-top:15px;">
+      <thead>
+        <tr>
+          <th>School</th>
+          <th>Total Students</th>
+          <th>Average Attendance</th>
+        </tr>
+      </thead>
+      <tbody id="schoolAnalyticsBody"></tbody>
+    </table>
+  </div>
+
+  <!-- ================= COURSE ANALYTICS ================= -->
+  <div class="card no-print">
+    <h3>Course Attendance Analytics</h3>
+    <canvas id="courseChart" width="700" height="300"></canvas>
+  </div>
+
+  <!-- ================= REGISTER (PRINT ONLY SECTION) ================= -->
+  <div class="card print-area">
+    <h2 style="text-align:center;">ROLECALL ATTENDANCE REGISTER</h2>
+
+    <p style="text-align:center;font-size:14px;">
+      <strong>School:</strong> <span id="printSchool">All</span> |
+      <strong>Course:</strong> <span id="printCourse">All</span><br>
+      <strong>Date:</strong> <span id="printDate"></span>
+    </p>
+
+    <p id="attendanceNote" style="color:red;" class="no-print"></p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Reg No</th>
+          <th>Name</th>
+          <th>School</th>
+          <th>Course</th>
+          <th>Present</th>
+          <th>Progress %</th>
+          <th class="no-print">Action</th>
+
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+
+</div>
+
+<!-- ================= PASSWORD MODAL ================= -->
+<div id="passwordModal" class="modal no-print">
+  <div class="modal-content">
+    <h3>Change Password</h3>
+
+    <input type="password" id="oldPassword" placeholder="Old Password">
+    <input type="password" id="newPassword" placeholder="New Password">
+    <input type="password" id="confirmPassword" placeholder="Confirm New Password">
+
+    <p id="passwordError" class="error"></p>
+
+    <button onclick="changePassword()">Save Password</button>
+    <button onclick="closePasswordModal()">Cancel</button>
+  </div>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>
